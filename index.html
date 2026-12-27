@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1218">
+  <title>DIGITAL AWARENESS | منصة الوعي الرقمي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome" aria-label="العودة للرئيسية">
+        <span class="brand-mark">DA</span>
+        <span><strong>DIGITAL AWARENESS</strong><small>وعيُك أمانك</small></span>
+      </a>
+      <div class="topbar-side">
+        <span class="live-dot"></span>
+        <span>تجربة توعوية تفاعلية</span>
+      </div>
+    </header>
+
+    <nav class="session-progress" id="sessionProgress" aria-label="Session progress">
+      <button class="progress-home" id="progressHome" type="button" aria-label="Home" title="Home">⌂</button>
+      <div class="progress-track">
+        <span class="progress-line"><i id="progressLineFill"></i></span>
+        <button class="progress-step" data-progress="topic-intro" type="button"><span class="step-dot">1</span><span class="step-label">Introduction<small>المقدمة</small></span></button>
+        <button class="progress-step" data-progress="story" type="button"><span class="step-dot">2</span><span class="step-label">Scenario<small>الموقف</small></span></button>
+        <button class="progress-step" data-progress="discussion" type="button"><span class="step-dot">3</span><span class="step-label">Discussion<small>المناقشة</small></span></button>
+        <button class="progress-step" data-progress="question" type="button"><span class="step-dot">4</span><span class="step-label">Quiz<small>الاختبار</small></span></button>
+        <button class="progress-step" data-progress="challenge" type="button"><span class="step-dot">5</span><span class="step-label">Activity<small>النشاط</small></span></button>
+        <button class="progress-step" data-progress="closing" type="button"><span class="step-dot">6</span><span class="step-label">Conclusion<small>الختام</small></span></button>
+      </div>
+    </nav>
+    <main id="appMain">
+      <section class="screen active" id="screen-home">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">مساحة للتعلّم والحوار</span>
+            <h1>خلّي وعيك<br><span>خطوتك الأولى للأمان</span></h1>
+            <p>تجربة تفاعلية تساعدنا نفهم العالم الرقمي، ونفكر قبل ما نشارك أو نضغط أو نصدّق.</p>
+            <button class="btn btn-primary btn-large" id="startBtn">ابدأ التجربة <span>←</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="shield"><span>✓</span></div>
+            <div class="float-card card-a">خصوصيتك مهمة</div>
+            <div class="float-card card-b">فكّر قبل ما تضغط</div>
+            <div class="spark spark-a"></div><div class="spark spark-b"></div>
+          </div>
+        </div>
+        <div class="home-bottom"><span>تعلّم • ناقش • قرّر</span><span>مساحة آمنة للأسئلة والتجربة</span></div>
+      </section>
+
+      <section class="screen" id="screen-age">
+        <div class="section-heading">
+          <span class="eyebrow">الخطوة الأولى</span>
+          <h2>اختاروا الفئة العمرية</h2>
+          <p>اختاروا الفئة العمرية لعرض محتوى ومواقف تناسب المرحلة.</p>
+        </div>
+        <div class="choice-grid">
+          <button class="choice-card" data-age="primary">
+            <span class="choice-icon">✦</span><strong>من 10 إلى 14 سنة</strong>
+            <small>مواقف واقعية وتحديات تناسب بداية المراهقة</small><span class="choice-arrow">←</span>
+          </button>
+          <button class="choice-card" data-age="older">
+            <span class="choice-icon">◇</span><strong>من 15 إلى 20 سنة</strong>
+            <small>تحليل أعمق وقرارات تناسب الثانوي والجامعة</small><span class="choice-arrow">←</span>
+          </button>
+        </div>
+        <div class="screen-actions"><button class="btn btn-quiet" data-back="home">السابق</button></div>
+      </section>
+
+      <section class="screen" id="screen-topics">
+        <div class="section-heading">
+          <span class="eyebrow">اختاري موضوع الجلسة</span>
+          <h2 id="topicsWelcome">أهلًا بيكم في منصة الوعي الرقمي</h2>
+          <p>كل موضوع رحلة قصيرة فيها تمهيد ومناقشة وأسئلة ونشاط مناسب للفئة.</p>
+        </div>
+        <div class="topic-grid" id="topicGrid"></div>
+        <div class="screen-actions"><button class="btn btn-quiet" data-back="age">السابق</button></div>
+      </section>
+
+      <section class="screen" id="screen-topic-intro">
+        <div class="topic-intro-panel">
+          <span class="eyebrow" id="topicNumber">الموضوع الأول</span>
+          <div class="topic-symbol" id="topicSymbol">◎</div>
+          <h2 id="topicTitle"></h2>
+          <div class="topic-intro-layout"><div class="topic-intro-copy"><p id="topicIntro"></p></div><div class="topic-visual hidden" id="topicVisual"><img id="topicVisualImage" alt="رسم توضيحي للموضوع"><span id="topicVisualCaption"></span></div></div>
+          <div class="goal-strip"><span>Session Objective | هدفنا النهارده</span><strong id="topicGoal"></strong></div>
+          <div class="topic-objectives" id="topicObjectives"></div>
+          <button class="btn btn-primary" id="beginTopicBtn">ابدأ الموضوع <span>←</span></button>
+        </div>
+        <div class="screen-actions"><button class="btn btn-quiet" data-back="topics">العودة للموضوعات</button></div>
+      </section>
+
+      <section class="screen content-screen" id="screen-story">
+        <div class="content-heading"><span class="eyebrow">01 / Session Warm-Up</span><h2>Scenario | خلّينا نبدأ بموقف</h2><p>اقرأوا الموقف معًا، ثم افتحي تحليل الموقف والتصرف الصحيح بعد سماع المشاركات.</p></div>
+        <article class="story-card">
+          <div class="story-label">موقف من الحياة اليومية</div>
+          <h3 id="storyTitle"></h3>
+          <p id="storyText"></p>
+          <div class="story-question" id="storyPrompt"></div>
+        </article>
+        <div class="screen-actions split-actions"><button class="btn btn-quiet" data-back="topic-intro">السابق</button><button class="btn btn-primary" data-next="discussion">التالي <span>←</span></button></div>
+      </section>
+
+      <section class="screen content-screen" id="screen-discussion">
+        <div class="content-heading"><span class="eyebrow">02 / Discussion</span><h2>Discussion | خلّينا نسمع آراءكم</h2><p>اسمعوا الآراء أولًا، ثم افتحي الإجابة والتفسير والشرح والمثال من زر الشرح.</p></div>
+        <div class="discussion-list" id="discussionList"></div>
+        <div class="discussion-note">خدي وقتك في النقاش، وبعد ما تخلصوا اضغطي «التالي».</div>
+        <div class="screen-actions split-actions"><button class="btn btn-quiet" data-back="story">السابق</button><button class="btn btn-primary" data-next="question">التالي <span>←</span></button></div>
+      </section>
+
+      <section class="screen content-screen" id="screen-question">
+        <div class="content-heading"><span class="eyebrow">03 / Interactive Quiz</span><h2>Interactive Quiz | إيه القرار الأفضل؟</h2><p>هنجاوب على 6 أسئلة متنوعة. بعد اختيار الإجابة، اضغطي تأكيد لمراجعة النتيجة والتفسير.</p></div>
+        <article class="question-card">
+          <div class="question-count">Interactive Quiz | أسئلة تفاعلية <span id="questionCountLabel">السؤال 01 من 06</span></div>
+          <h3 id="questionText"></h3>
+          <div class="question-helper" id="questionHelper"></div>
+          <div class="answers" id="answers"></div>
+          <div class="answer-feedback" id="answerFeedback" aria-live="polite"></div>
+          <div class="question-controls">
+            <button class="btn btn-primary" id="confirmAnswerBtn" disabled>تأكيد الإجابة</button>
+            <button class="reveal-btn" id="revealAnswerBtn" title="إظهار الإجابة الصحيحة" aria-label="إظهار الإجابة الصحيحة">✓</button>
+          </div>
+        </article>
+        <div class="screen-actions split-actions"><button class="btn btn-quiet" data-back="discussion">السابق</button><button class="btn btn-primary" id="toChallengeBtn" disabled>التالي <span>←</span></button></div>
+      </section>
+
+      <section class="screen content-screen" id="screen-challenge">
+        <div class="content-heading"><span class="eyebrow" id="challengeEyebrow">04 / Team Challenge</span><h2 id="challengeHeading">تحدي الفريق</h2><p id="challengeInstruction">ناقشوا معًا واتفقوا على قرار دون عرض حل جاهز.</p></div>
+        <article class="challenge-card">
+          <div class="challenge-badge" id="challengeBadge">TEAM CHALLENGE</div>
+          <h3 id="challengeTitle"></h3>
+          <p id="challengeText"></p>
+          <div class="challenge-task" id="challengeTask"></div><div id="activityWorkspace" class="activity-workspace"></div><div id="activityFeedback" class="activity-feedback" aria-live="polite"></div><button id="activityFinishBtn" class="btn btn-primary hidden" type="button">إنهاء النشاط / Finish Activity</button><section class="presenter-panel"><button id="challengePresenterToggle" class="presenter-panel-toggle" type="button" aria-expanded="false">＋ Presenter Notes | ملاحظات المُقدِّمة</button><div id="challengePresenterNotes" class="presenter-panel-content hidden"></div></section>
+        </article>
+        <div class="screen-actions split-actions"><button class="btn btn-quiet" data-back="question">السابق</button><button class="btn btn-primary" data-next="closing">التالي <span>←</span></button></div>
+      </section>
+
+      <section class="screen content-screen" id="screen-closing">
+        <div class="closing-mark">✓</div>
+        <span class="eyebrow">Session Wrap-Up | ختام الجلسة</span>
+        <h2>Session Wrap-Up | إيه أهم حاجة هنفتكرها؟</h2>
+        <div class="takeaway-box" id="takeaways"></div>
+        <p class="closing-phrase" id="closingPhrase"></p>
+        <div class="screen-actions closing-actions">
+          <button class="btn btn-quiet" data-back="challenge">السابق</button>
+          <button class="btn btn-outline" id="backToTopicsBtn">العودة للموضوعات</button>
+          <button class="btn btn-primary" id="endSessionBtn">إنهاء الجلسة</button>
+        </div>
+      </section>
+
+      <section class="screen content-screen" id="screen-individual">
+        <div class="content-heading"><span class="eyebrow">التحدي الفردي</span><h2>دلوقتي دور كل واحد</h2><p>فكّر بنفسك واختار التصرف اللي شايفه الأنسب.</p></div>
+        <article class="question-card">
+          <div class="question-count">تحدي ختامي</div>
+          <h3 id="individualPrompt">فكّر في موقف رقمي، واكتب كيف ستتصرف بطريقة آمنة.</h3>
+          <textarea id="individualResponse" class="individual-response" rows="5" placeholder="اكتب قرارك وخطواتك هنا..."></textarea>
+          <button class="btn btn-primary" id="individualSubmitBtn" type="button">حفظ إجابتي</button>
+          <div class="answer-feedback" id="individualFeedback" aria-live="polite"></div>
+        </article>
+        <div class="screen-actions split-actions"><button class="btn btn-quiet" data-back="closing">السابق</button><button class="btn btn-primary" id="finishBtn">إنهاء التجربة</button></div>
+      </section>
+
+      <section class="screen" id="screen-finish">
+        <div class="finish-panel"><div class="closing-mark">✦</div><span class="eyebrow">شكرًا لمشاركتكم</span><h2>وعيُك أمانك</h2><p>كل قرار واعي في العالم الرقمي بيفرق. خليك دايمًا بتفكّر قبل ما تضغط أو تشارك.</p><button class="btn btn-primary" id="restartBtn">العودة للبداية</button></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>© جميع الحقوق محفوظة – منصة الوعي الرقمي</span><span>وعيُك أمانك</span></footer>
+  </div>
+  <div class="celebration hidden" id="celebration" aria-hidden="true">✦　✓　✦</div>
+  <audio id="successAudio" src="assets/success.wav" preload="auto"></audio>
+  <audio id="wrongAudio" src="assets/wrong.wav" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
